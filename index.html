@@ -67,25 +67,33 @@
       <h1>Cari produk</h1>
       <p>Demo kolaborasi Git: Sri dan Boby mengubah nama field pencarian yang sama di branch masing-masing.</p>
       <form id="product-search-form">
-        <input id="search-product-4" name="search-product-4" type="search" placeholder="Masukkan nama produk" aria-label="Nama produk" />
+        <input id="search-product-3" name="search-product-3" type="search" placeholder="Masukkan nama produk" aria-label="Nama produk" />
         <button type="submit">Cari</button>
       </form>
-      <p id="result" role="status" aria-live="polite">Boby mengusulkan field: <code>search-product-4</code></p>
+      <p id="result" role="status" aria-live="polite">Product field: <code>search-product-3</code></p>
     </main>
     <script>
       const form = document.querySelector("#product-search-form");
       const result = document.querySelector("#result");
 
       function validateProductSearch() {
-        const input = document.getElementById("search-product-4");
+        const input = document.getElementById("search-product-3");
         const query = input.value.trim();
 
         if (query.length < 3) {
           result.textContent = "Masukkan minimal 3 karakter untuk mencari produk.";
           return;
-        }
-
-        result.textContent = `Kata kunci siap dicari (${query.length} karakter).`;
+        } else {
+		  searchProduct();
+		}
+	  }
+	  
+      function searchProduct() {
+        const input = document.getElementById("search-product-3");
+        const query = input.value.trim();
+        result.textContent = query
+          ? `Mencari produk: ${query}`
+          : "Masukkan nama produk terlebih dahulu.";
       }
 
       form.addEventListener("submit", (event) => {
