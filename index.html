@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo Git Conflict — Product Search</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        color: #172554;
+        background: #eff6ff;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        margin: 0;
+      }
+
+      main {
+        width: min(36rem, calc(100% - 2rem));
+        padding: 2rem;
+        border: 1px solid #bfdbfe;
+        border-radius: 1rem;
+        background: white;
+        box-shadow: 0 1rem 3rem #1e3a8a18;
+      }
+
+      h1 { margin-top: 0; }
+      p { line-height: 1.55; }
+
+      form {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      input, button {
+        min-height: 2.75rem;
+        border-radius: 0.5rem;
+        font: inherit;
+      }
+
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 0 0.8rem;
+        border: 1px solid #94a3b8;
+      }
+
+      button {
+        padding: 0 1rem;
+        border: 0;
+        color: white;
+        background: #2563eb;
+        cursor: pointer;
+      }
+
+      #result { min-height: 1.5rem; color: #475569; }
+      code { padding: 0.1rem 0.3rem; border-radius: 0.25rem; background: #eff6ff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cari produk</h1>
+      <p>Demo kolaborasi Git: Sri dan Boby mengubah nama field pencarian yang sama di branch masing-masing.</p>
+      <form id="product-search-form">
+        <input id="search-product" name="search-product" type="search" placeholder="Masukkan nama produk" aria-label="Nama produk" />
+        <button type="submit">Cari</button>
+      </form>
+      <p id="result" role="status" aria-live="polite">Branch dasar: <code>search-product</code></p>
+    </main>
+    <script>
+      const form = document.querySelector("#product-search-form");
+      const input = form.querySelector("input");
+      const result = document.querySelector("#result");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = input.value.trim();
+        result.textContent = query ? `Mencari produk: ${query}` : "Masukkan nama produk terlebih dahulu.";
+      });
+    </script>
+  </body>
+</html>
