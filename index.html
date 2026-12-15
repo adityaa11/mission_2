@@ -70,12 +70,24 @@
         <input id="search-product-3" name="search-product-3" type="search" placeholder="Masukkan nama produk" aria-label="Nama produk" />
         <button type="submit">Cari</button>
       </form>
-      <p id="result" role="status" aria-live="polite">Sri mengusulkan field: <code>search-product-3</code></p>
+      <p id="result" role="status" aria-live="polite">Product field: <code>search-product-3</code></p>
     </main>
     <script>
       const form = document.querySelector("#product-search-form");
       const result = document.querySelector("#result");
 
+      function validateProductSearch() {
+        const input = document.getElementById("search-product-3");
+        const query = input.value.trim();
+
+        if (query.length < 3) {
+          result.textContent = "Masukkan minimal 3 karakter untuk mencari produk.";
+          return;
+        } else {
+		  searchProduct();
+		}
+	  }
+	  
       function searchProduct() {
         const input = document.getElementById("search-product-3");
         const query = input.value.trim();
@@ -86,7 +98,7 @@
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        searchProduct();
+        validateProductSearch();
       });
     </script>
   </body>
