@@ -74,13 +74,23 @@
     </main>
     <script>
       const form = document.querySelector("#product-search-form");
-      const input = form.querySelector("input");
       const result = document.querySelector("#result");
+
+      function validateProductSearch() {
+        const input = document.getElementById("search-product-4");
+        const query = input.value.trim();
+
+        if (query.length < 3) {
+          result.textContent = "Masukkan minimal 3 karakter untuk mencari produk.";
+          return;
+        }
+
+        result.textContent = `Kata kunci siap dicari (${query.length} karakter).`;
+      }
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const query = input.value.trim();
-        result.textContent = query ? `Mencari produk: ${query}` : "Masukkan nama produk terlebih dahulu.";
+        validateProductSearch();
       });
     </script>
   </body>
