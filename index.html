@@ -74,13 +74,19 @@
     </main>
     <script>
       const form = document.querySelector("#product-search-form");
-      const input = form.querySelector("input");
       const result = document.querySelector("#result");
+
+      function searchProduct() {
+        const input = document.getElementById("search-product-3");
+        const query = input.value.trim();
+        result.textContent = query
+          ? `Mencari produk: ${query}`
+          : "Masukkan nama produk terlebih dahulu.";
+      }
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const query = input.value.trim();
-        result.textContent = query ? `Mencari produk: ${query}` : "Masukkan nama produk terlebih dahulu.";
+        searchProduct();
       });
     </script>
   </body>
