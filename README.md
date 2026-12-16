@@ -18,6 +18,39 @@ Demo ini merekam konflik yang muncul ketika Sri dan Boby mengubah form pencarian
 
 Sri dan Boby mengubah baris input yang sama dari commit dasar yang sama. Sri memakai `search-product-3` dan menambahkan fungsi `searchProduct()`. Boby memakai `search-product-4` dan menambahkan validasi panjang kata kunci. Karena perubahan berada di baris yang sama, Git meminta resolusi manual saat perubahan `main` ditarik ke `bobby`.
 
+## Flowchart proses perbaikan conflict
+
+```mermaid
+flowchart TD
+    start([Mulai]) --> fetch["git fetch origin"]
+    fetch --> switch["git switch bobby"]
+    switch --> updateBobby["git pull<br/>Perbarui bobby lokal dari origin/bobby"]
+    updateBobby --> pullMain["git pull origin main<br/>Tarik main ke bobby"]
+    pullMain --> conflict{"Konflik ditemukan?"}
+
+    conflict -->|Tidak| verify["Pastikan tidak ada konflik tersisa"]
+    conflict -->|Ya| inspect["Analisis marker: HEAD = bobby (ours/current)<br/>main = incoming (theirs)"]
+    inspect --> chooseInput["Pilih id dan name search-product-3 dari main<br/>Running number 3 menjaga urutan; hapus search-product-4"]
+    chooseInput --> alignValidation["Gunakan validateProductSearch() dari bobby<br/>Ubah agar membaca search-product-3"]
+    alignValidation --> validate["Di validateProductSearch(), tolak kata kunci<br/>yang kurang dari 3 karakter"]
+    validate --> valid{"Validasi lolos?"}
+    valid -->|Tidak| showError["Tampilkan pesan validasi"]
+    showError --> editQuery["Minta pengguna memperbaiki kata kunci"]
+    editQuery --> validate
+    valid -->|Ya| search["Jalankan searchProduct() dari main<br/>Baca search-product-3 dan tampilkan kata kunci"]
+    search --> removeMarkers["Hapus marker konflik<br/>dan pertahankan kode hasil resolusi"]
+    removeMarkers --> verify
+
+    verify --> continueMerge["Continue merge di GitHub Desktop"]
+    continueMerge --> pushBobby["git push origin bobby"]
+    pushBobby --> openPR["Buat PR<br/>base: main; compare: bobby<br/>Judul: Resolve product field and function conflict"]
+    openPR --> mergeable{"GitHub menunjukkan Able to merge?"}
+    mergeable -->|Ya| mergePR["Merge pull request"]
+    mergeable -->|Belum| updateAgain["Tarik main ke bobby<br/>dan selesaikan konflik tersisa"]
+    updateAgain --> inspect
+    mergePR --> done([Selesai<br/>main memuat perubahan Sri dan Boby])
+```
+
 ## Langkah penyelesaian konflik
 
 1. Ambil informasi branch terbaru, pindah ke `bobby`, lalu perbarui branch lokal itu dari upstream `origin/bobby`:
@@ -82,39 +115,6 @@ Sri dan Boby mengubah baris input yang sama dari commit dasar yang sama. Sri mem
    Detail pembuatan pull request:
 
    ![Judul dan form pull request](docs/images/pr-details.png)
-
-## Flowchart proses perbaikan conflict
-
-```mermaid
-flowchart TD
-    start([Mulai]) --> fetch["git fetch origin"]
-    fetch --> switch["git switch bobby"]
-    switch --> updateBobby["git pull<br/>Perbarui bobby lokal dari origin/bobby"]
-    updateBobby --> pullMain["git pull origin main<br/>Tarik main ke bobby"]
-    pullMain --> conflict{"Konflik ditemukan?"}
-
-    conflict -->|Tidak| verify["Pastikan tidak ada konflik tersisa"]
-    conflict -->|Ya| inspect["Analisis marker: HEAD = bobby (ours/current)<br/>main = incoming (theirs)"]
-    inspect --> chooseInput["Pilih id dan name search-product-3 dari main<br/>Running number 3 menjaga urutan; hapus search-product-4"]
-    chooseInput --> alignValidation["Gunakan validateProductSearch() dari bobby<br/>Ubah agar membaca search-product-3"]
-    alignValidation --> validate["Di validateProductSearch(), tolak kata kunci<br/>yang kurang dari 3 karakter"]
-    validate --> valid{"Validasi lolos?"}
-    valid -->|Tidak| showError["Tampilkan pesan validasi"]
-    showError --> editQuery["Minta pengguna memperbaiki kata kunci"]
-    editQuery --> validate
-    valid -->|Ya| search["Jalankan searchProduct() dari main<br/>Baca search-product-3 dan tampilkan kata kunci"]
-    search --> removeMarkers["Hapus marker konflik<br/>dan pertahankan kode hasil resolusi"]
-    removeMarkers --> verify
-
-    verify --> continueMerge["Continue merge di GitHub Desktop"]
-    continueMerge --> pushBobby["git push origin bobby"]
-    pushBobby --> openPR["Buat PR<br/>base: main; compare: bobby<br/>Judul: Resolve product field and function conflict"]
-    openPR --> mergeable{"GitHub menunjukkan Able to merge?"}
-    mergeable -->|Ya| mergePR["Merge pull request"]
-    mergeable -->|Belum| updateAgain["Tarik main ke bobby<br/>dan selesaikan konflik tersisa"]
-    updateAgain --> inspect
-    mergePR --> done([Selesai<br/>main memuat perubahan Sri dan Boby])
-```
 
 ## Hasil akhir
 
